@@ -30,7 +30,6 @@
     h1{margin:0;font-size:clamp(44px,8vw,80px);font-weight:200;line-height:1}
     .top-right{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
 
-    /* Üstte Açılır Açılmaz Görünen أوقات الدوام Kutusu */
     .shift-banner{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
     .shift-banner-title{font-size:13px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:6px}
     .shift-banner-inputs{display:flex;align-items:center;gap:8px}
@@ -88,7 +87,6 @@
     .action.out{background:transparent;color:var(--text)}
     .action.out:hover{background:var(--soft)}
     .action:active{transform:translateY(1px)}
-    .action:disabled{opacity:.25;cursor:not-allowed;transform:none}
     .action.manual{padding:14px 12px;font-size:16px;border-radius:10px}
 
     .manual-box{margin-top:26px;padding:22px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
@@ -101,7 +99,6 @@
     .bulk-row{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .btn-bulk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:13px;font-weight:400;cursor:pointer;transition:border-color .2s,background .2s}
     .btn-bulk:hover{border-color:var(--ink)}
-    .btn-bulk:disabled{opacity:.35;cursor:not-allowed}
 
     details>summary{list-style:none;cursor:pointer;color:var(--muted);font-weight:300;font-size:14px;display:inline-flex;align-items:center;gap:8px;user-select:none;transition:color .2s}
     details>summary:hover{color:var(--text)}
@@ -205,7 +202,6 @@
     <header class="top">
       <h1>الحضور</h1>
       <div class="top-right">
-        <!-- Açılır açılmaz üstte görünen أوقات الدوام kutusu -->
         <div class="shift-banner">
           <div class="shift-banner-title">🕗 أوقات الدوام</div>
           <div class="shift-banner-inputs">
@@ -233,8 +229,8 @@
       <div class="selected-box">
         <div class="selected-name placeholder" id="selectedName">اختر موظفاً</div>
         <div class="actions">
-          <button class="action in" id="checkIn" disabled>دخول الآن</button>
-          <button class="action out" id="checkOut" disabled>خروج الآن</button>
+          <button class="action in" id="checkIn">دخول الآن</button>
+          <button class="action out" id="checkOut">خروج الآن</button>
         </div>
 
         <div class="manual-box">
@@ -247,12 +243,12 @@
             <div><label class="field-label" for="manualTime">الوقت</label><input id="manualTime" type="time"></div>
           </div>
           <div class="actions">
-            <button class="action in manual" id="manualIn" disabled>دخول بالوقت المحدد</button>
-            <button class="action out manual" id="manualOut" disabled>خروج بالوقت المحدد</button>
+            <button class="action in manual" id="manualIn">دخول بالوقت المحدد</button>
+            <button class="action out manual" id="manualOut">خروج بالوقت المحدد</button>
           </div>
           <div class="bulk-row">
-            <button class="btn-bulk" id="bulkIn" disabled>⚡ تسجيل دخول للجميع بهذا الوقت</button>
-            <button class="btn-bulk" id="bulkOut" disabled>⚡ تسجيل خروج للجميع بهذا الوقت</button>
+            <button class="btn-bulk" id="bulkIn">⚡ تسجيل دخول للجميع بهذا الوقت</button>
+            <button class="btn-bulk" id="bulkOut">⚡ تسجيل خروج للجميع بهذا الوقت</button>
           </div>
         </div>
       </div>
@@ -318,7 +314,6 @@
   let selectedId = null;
   let manualEdited = false;
 
-  // Hazır telefon numarası tamamen kaldırıldı, yeni kullanıcıya boş ve özgür bırakıldı
   function defaultState() {
     return {
       employees: [],
@@ -359,7 +354,6 @@
     notify.timer = setTimeout(() => toast.classList.remove('show'), 2600);
   }
 
-  // Yerel (cihaz) saat ve tarihini hatasız takip etme yardımcıları
   const pad2 = v => String(v).padStart(2, '0');
   function localDateStr(d = new Date()) {
     return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
@@ -376,6 +370,20 @@
     if ($('manualTime').value !== tStr) $('manualTime').value = tStr;
   }
 
+  function ensureSelectedEmployee() {
+    if (!data.employees.length) {
+      notify('أضف موظفاً أولاً');
+      $('employeeName').focus();
+      return null;
+    }
+    let employee = data.employees.find(e => e.id === selectedId);
+    if (!employee) {
+      employee = data.employees[0];
+      selectedId = employee.id;
+    }
+    return employee;
+  }
+
   function addEmployee() {
     const name = $('employeeName').value.trim().replace(/\s+/g, ' ');
     if (!name) return notify('يرجى كتابة اسم الموظف أولاً');
@@ -389,8 +397,8 @@
     notify('تمت إضافة الموظف وحفظه بنجاح');
   }
   function record(type, manualDate) {
-    const employee = data.employees.find(e => e.id === selectedId);
-    if (!employee) return notify('يرجى اختيار موظف أولاً');
+    const employee = ensureSelectedEmployee();
+    if (!employee) return;
     const now = manualDate || new Date();
     data.records.unshift({
       id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()),
@@ -419,12 +427,17 @@
     return when;
   }
   function manualRecord(type) {
+    if (!ensureSelectedEmployee()) return;
     const when = parseManualDateTime();
     if (!when) return;
     record(type, when);
   }
   function bulkManualRecord(type) {
-    if (!data.employees.length) return notify('لا يوجد موظفون في القائمة');
+    if (!data.employees.length) {
+      notify('أضف موظفاً أولاً');
+      $('employeeName').focus();
+      return;
+    }
     const when = parseManualDateTime();
     if (!when) return;
     const label = type === 'in' ? 'دخول' : 'خروج';
@@ -673,7 +686,6 @@
   function renderReport() {
     $('reportPhone').value = data.settings.phone || '';
     renderReady();
-    // Hem üstteki أوقات الدوام hem alttaki ayarlar senkronize
     $('topShiftStart').value = data.settings.start;
     $('topShiftEnd').value = data.settings.end;
     $('shiftStart').value = data.settings.start;
@@ -753,12 +765,6 @@
     const selected = data.employees.find(e => e.id === selectedId);
     $('selectedName').textContent = selected ? selected.name : 'اختر موظفاً';
     $('selectedName').classList.toggle('placeholder', !selected);
-    $('checkIn').disabled = !selected;
-    $('checkOut').disabled = !selected;
-    $('manualIn').disabled = !selected;
-    $('manualOut').disabled = !selected;
-    $('bulkIn').disabled = data.employees.length === 0;
-    $('bulkOut').disabled = data.employees.length === 0;
 
     renderReport();
     const query = $('searchHistory').value.trim().toLocaleLowerCase();
@@ -802,13 +808,11 @@
   $('checkIn').addEventListener('click', () => record('in'));
   $('checkOut').addEventListener('click', () => record('out'));
 
-  // Üstteki ve alttaki mesai saati seçicileri
   $('topShiftStart').addEventListener('change', e => updateShiftStart(e.target.value));
   $('topShiftEnd').addEventListener('change', e => updateShiftEnd(e.target.value));
   $('shiftStart').addEventListener('change', e => updateShiftStart(e.target.value));
   $('shiftEnd').addEventListener('change', e => updateShiftEnd(e.target.value));
 
-  // Kullanıcı manuel tarih/saate dokunursa otomatik güncellemeyi durdur
   $('manualDate').addEventListener('input', () => { manualEdited = true; });
   $('manualTime').addEventListener('input', () => { manualEdited = true; });
 
