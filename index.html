@@ -10,12 +10,12 @@
     :root{
       color-scheme:light dark;
       --bg:#fafafa; --card:#ffffff; --soft:#f4f4f5; --text:#18181b; --muted:#71717a; --faint:#a1a1aa; --line:#e4e4e7;
-      --ink:#18181b; --on-ink:#ffffff; --green:#16a34a; --red:#dc2626; --amber:#d97706;
+      --ink:#18181b; --on-ink:#ffffff; --green:#16a34a; --red:#dc2626;
     }
     @media (prefers-color-scheme:dark){
       :root{
         --bg:#09090b; --card:#111113; --soft:#18181b; --text:#fafafa; --muted:#a1a1aa; --faint:#71717a; --line:#27272a;
-        --ink:#fafafa; --on-ink:#09090b; --green:#4ade80; --red:#f87171; --amber:#fbbf24;
+        --ink:#fafafa; --on-ink:#09090b; --green:#4ade80; --red:#f87171;
       }
     }
     *{box-sizing:border-box}
@@ -24,10 +24,19 @@
       font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","SF Pro Text","IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
       -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
     button,input{font:inherit;color:inherit}
-    .shell{width:min(1000px,calc(100% - 48px));margin:0 auto;padding:56px 0 80px}
+    .shell{width:min(1000px,calc(100% - 48px));margin:0 auto;padding:48px 0 80px}
 
-    .top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:30px;margin-bottom:36px;border-bottom:1px solid var(--line)}
-    h1{margin:0;font-size:clamp(48px,9vw,88px);font-weight:200;line-height:1}
+    .top{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px;padding-bottom:28px;margin-bottom:32px;border-bottom:1px solid var(--line)}
+    h1{margin:0;font-size:clamp(44px,8vw,80px);font-weight:200;line-height:1}
+    .top-right{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+
+    /* Üstte Açılır Açılmaz Görünen أوقات الدوام Kutusu */
+    .shift-banner{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+    .shift-banner-title{font-size:13px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:6px}
+    .shift-banner-inputs{display:flex;align-items:center;gap:8px}
+    .shift-banner-inputs label{font-size:12px;color:var(--muted)}
+    .shift-banner-inputs input[type=time]{padding:6px 10px;font-size:14px;border-radius:8px;width:auto;min-width:105px;background:var(--soft)}
+
     .clock{text-align:left}
     .clock strong{display:block;font-size:clamp(26px,4.5vw,40px);font-weight:200;line-height:1.15}
     .clock strong::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-inline-end:12px;vertical-align:middle;animation:live 2.4s ease-in-out infinite}
@@ -82,7 +91,6 @@
     .action:disabled{opacity:.25;cursor:not-allowed;transform:none}
     .action.manual{padding:14px 12px;font-size:16px;border-radius:10px}
 
-    /* Manuel Giriş Kutusu - Artık Açık ve Net */
     .manual-box{margin-top:26px;padding:22px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
     .manual-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px}
     .manual-title{font-size:15px;font-weight:400;display:flex;align-items:center;gap:8px}
@@ -175,8 +183,11 @@
     .toast.show{opacity:1;transform:translate(-50%,0)}
 
     @media(max-width:700px){
-      .shell{width:calc(100% - 32px);padding:32px 0 56px}
-      .top{margin-bottom:26px;padding-bottom:22px}
+      .shell{width:calc(100% - 32px);padding:28px 0 56px}
+      .top{margin-bottom:24px;padding-bottom:20px}
+      .top-right{width:100%;justify-content:space-between}
+      .shift-banner{width:100%}
+      .shift-banner-inputs{justify-content:space-between}
       .card{padding:22px}
       .actions{gap:10px}
       .action{font-size:18px;padding:18px 10px}
@@ -193,7 +204,19 @@
   <main class="shell">
     <header class="top">
       <h1>الحضور</h1>
-      <div class="clock"><strong id="liveClock">--:--:--</strong><span id="liveDate"></span></div>
+      <div class="top-right">
+        <!-- Açılır açılmaz üstte görünen أوقات الدوام kutusu -->
+        <div class="shift-banner">
+          <div class="shift-banner-title">🕗 أوقات الدوام</div>
+          <div class="shift-banner-inputs">
+            <label for="topShiftStart">من</label>
+            <input id="topShiftStart" type="time">
+            <label for="topShiftEnd">إلى</label>
+            <input id="topShiftEnd" type="time">
+          </div>
+        </div>
+        <div class="clock"><strong id="liveClock">--:--:--</strong><span id="liveDate"></span></div>
+      </div>
     </header>
 
     <section class="card">
@@ -217,7 +240,7 @@
         <div class="manual-box">
           <div class="manual-head">
             <span class="manual-title">✎ تسجيل يدوي (اختيار الوقت)</span>
-            <span class="manual-badge">في حال تأخر تشغيل الجهاز</span>
+            <span class="manual-badge">يتتبع الوقت الحالي تلقائياً أو اختر يدوياً</span>
           </div>
           <div class="manual-grid">
             <div><label class="field-label" for="manualDate">التاريخ</label><input id="manualDate" type="date"></div>
@@ -269,12 +292,12 @@
         </table>
       </div>
       <div id="detailWrap"></div>
-      <details class="settings-box">
-        <summary>إعدادات الدوام</summary>
+      <details class="settings-box" open>
+        <summary>إعدادات الدوام والتقارير</summary>
         <div class="settings">
           <div><label class="field-label" for="shiftStart">من</label><input id="shiftStart" type="time"></div>
           <div><label class="field-label" for="shiftEnd">إلى</label><input id="shiftEnd" type="time"></div>
-          <div><label class="field-label" for="reportPhone">رقم التقرير</label><input id="reportPhone" type="tel" dir="ltr" style="width:190px;text-align:left"></div>
+          <div><label class="field-label" for="reportPhone">رقم التقرير (واتساب / SMS)</label><input id="reportPhone" type="tel" dir="ltr" placeholder="أدخل رقم الهاتف مع الرمز الدولي" style="width:220px;text-align:left"></div>
           <div>
             <span class="field-label">أيام العطلة</span>
             <div class="offdays" id="offDays"></div>
@@ -289,22 +312,34 @@
 
 <script>
 (() => {
-  const STORAGE_KEY = 'attendance_manager_ar_v1';
+  const STORAGE_KEY = 'attendance_manager_ar_v2';
   const $ = id => document.getElementById(id);
   let data = loadData();
   let selectedId = null;
+  let manualEdited = false;
+
+  // Hazır telefon numarası tamamen kaldırıldı, yeni kullanıcıya boş ve özgür bırakıldı
+  function defaultState() {
+    return {
+      employees: [],
+      records: [],
+      sent: {},
+      settings: { start: '08:00', end: '16:00', off: [], phone: '' }
+    };
+  }
 
   function loadData() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      const def = defaultState();
       return {
         employees: Array.isArray(saved.employees) ? saved.employees : [],
         records: Array.isArray(saved.records) ? saved.records : [],
         sent: (saved.sent && typeof saved.sent === 'object') ? saved.sent : {},
-        settings: Object.assign({ start: '08:00', end: '16:00', off: [], phone: '+963947032575' }, saved.settings || {})
+        settings: Object.assign(def.settings, saved.settings || {})
       };
     } catch {
-      return { employees: [], records: [], sent: {}, settings: { start: '08:00', end: '16:00', off: [], phone: '+963947032575' } };
+      return defaultState();
     }
   }
   function save() {
@@ -323,6 +358,24 @@
     clearTimeout(notify.timer);
     notify.timer = setTimeout(() => toast.classList.remove('show'), 2600);
   }
+
+  // Yerel (cihaz) saat ve tarihini hatasız takip etme yardımcıları
+  const pad2 = v => String(v).padStart(2, '0');
+  function localDateStr(d = new Date()) {
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
+  function localTimeStr(d = new Date()) {
+    return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+  function syncManualToNow(force = false) {
+    if (manualEdited && !force) return;
+    const now = new Date();
+    const dStr = localDateStr(now);
+    const tStr = localTimeStr(now);
+    if ($('manualDate').value !== dStr) $('manualDate').value = dStr;
+    if ($('manualTime').value !== tStr) $('manualTime').value = tStr;
+  }
+
   function addEmployee() {
     const name = $('employeeName').value.trim().replace(/\s+/g, ' ');
     if (!name) return notify('يرجى كتابة اسم الموظف أولاً');
@@ -348,19 +401,20 @@
       manual: !!manualDate
     });
     data.records.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+    if (manualDate) {
+      manualEdited = false;
+      syncManualToNow(true);
+    }
     save();
     notify((manualDate ? 'تم التسجيل اليدوي: ' : '') + (type === 'in' ? 'تم تسجيل وقت الدخول بنجاح' : 'تم تسجيل وقت الخروج بنجاح'));
-  }
-  function setManualDefaults() {
-    const n = new Date(), pad = v => String(v).padStart(2, '0');
-    $('manualDate').value = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`;
-    $('manualTime').value = `${pad(n.getHours())}:${pad(n.getMinutes())}`;
   }
   function parseManualDateTime() {
     const d = $('manualDate').value, t = $('manualTime').value;
     if (!d || !t) { notify('يرجى إدخال التاريخ والوقت'); return null; }
-    const when = new Date(`${d}T${t}`);
-    if (isNaN(when)) { notify('التاريخ أو الوقت غير صالح'); return null; }
+    const [yy, mm, dd] = d.split('-').map(Number);
+    const [hh, min] = t.split(':').map(Number);
+    const when = new Date(yy, mm - 1, dd, hh, min, 0);
+    if (isNaN(when.getTime())) { notify('التاريخ أو الوقت غير صالح'); return null; }
     if (when.getTime() > Date.now() + 60000) { notify('لا يمكن تسجيل وقت في المستقبل'); return null; }
     return when;
   }
@@ -386,6 +440,8 @@
       });
     });
     data.records.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+    manualEdited = false;
+    syncManualToNow(true);
     save();
     notify(`تم تسجيل ${label} يدوي لجميع الموظفين (${data.employees.length})`);
   }
@@ -473,7 +529,6 @@
     }
     return { first, days, complete: days.length === PERIOD_DAYS && now >= lastE, expectedTotal, workedTotal, missingTotal: Math.max(0, expectedTotal - workedTotal), absentDays };
   }
-  const pad2 = v => String(v).padStart(2, '0');
   const t24 = d => `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
   const ymd = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
   function buildReportText(emp, rep) {
@@ -551,7 +606,7 @@
     const rep = emp && computeReport(emp);
     if (!rep) return;
     const text = buildReportText(emp, rep);
-    const phone = data.settings.phone.replace(/[^\d+]/g, '');
+    const phone = (data.settings.phone || '').replace(/[^\d+]/g, '');
     if (kind === 'copy') {
       (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
         .then(() => notify('تم نسخ التقرير'), () => notify('تعذّر النسخ'));
@@ -562,6 +617,11 @@
       const a = document.createElement('a');
       a.href = url; a.download = `تقرير-${emp.name}.txt`; a.click();
       URL.revokeObjectURL(url);
+      return;
+    }
+    if (!phone) {
+      notify('يرجى إدخال رقم الهاتف في إعدادات الدوام أولاً');
+      $('reportPhone').focus();
       return;
     }
     const url = kind === 'wa'
@@ -611,10 +671,14 @@
     }).join('') : '<div class="empty">لا توجد سجلات مطابقة</div>';
   }
   function renderReport() {
-    $('reportPhone').value = data.settings.phone;
+    $('reportPhone').value = data.settings.phone || '';
     renderReady();
+    // Hem üstteki أوقات الدوام hem alttaki ayarlar senkronize
+    $('topShiftStart').value = data.settings.start;
+    $('topShiftEnd').value = data.settings.end;
     $('shiftStart').value = data.settings.start;
     $('shiftEnd').value = data.settings.end;
+
     $('offDays').innerHTML = DAY_NAMES.map((n, i) =>
       `<label><input type="checkbox" data-off="${i}" ${data.settings.off.includes(i) ? 'checked' : ''}>${n}</label>`).join('');
 
@@ -674,8 +738,8 @@
   function render() {
     $('employeeCount').textContent = `${data.employees.length} موظف`;
     $('statEmployees').textContent = data.employees.length;
-    const today = new Date().toLocaleDateString('en-CA');
-    const todays = data.records.filter(r => new Date(r.timestamp).toLocaleDateString('en-CA') === today);
+    const todayLocal = localDateStr(new Date());
+    const todays = data.records.filter(r => localDateStr(new Date(r.timestamp)) === todayLocal);
     $('statIn').textContent = todays.filter(r => r.type === 'in').length;
     $('statOut').textContent = todays.filter(r => r.type === 'out').length;
     $('todayLabel').textContent = new Intl.DateTimeFormat('ar', {day:'numeric',month:'long'}).format(new Date());
@@ -704,6 +768,7 @@
     const now = new Date();
     $('liveClock').textContent = new Intl.DateTimeFormat('ar', {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
     $('liveDate').textContent = new Intl.DateTimeFormat('ar', {weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(now);
+    syncManualToNow(false);
   }
   function exportCsv() {
     if (!data.records.length) return notify('لا توجد سجلات لتصديرها');
@@ -719,20 +784,43 @@
     notify('تم تجهيز ملف السجل');
   }
 
+  function updateShiftStart(val) {
+    if (!val) return;
+    data.settings.start = val;
+    save();
+    notify('تم تحديث بداية الدوام');
+  }
+  function updateShiftEnd(val) {
+    if (!val) return;
+    data.settings.end = val;
+    save();
+    notify('تم تحديث نهاية الدوام');
+  }
+
   $('addEmployee').addEventListener('click', addEmployee);
   $('employeeName').addEventListener('keydown', e => { if (e.key === 'Enter') addEmployee(); });
   $('checkIn').addEventListener('click', () => record('in'));
   $('checkOut').addEventListener('click', () => record('out'));
-  $('shiftStart').addEventListener('change', e => { if (e.target.value) { data.settings.start = e.target.value; save(); } });
-  $('shiftEnd').addEventListener('change', e => { if (e.target.value) { data.settings.end = e.target.value; save(); } });
+
+  // Üstteki ve alttaki mesai saati seçicileri
+  $('topShiftStart').addEventListener('change', e => updateShiftStart(e.target.value));
+  $('topShiftEnd').addEventListener('change', e => updateShiftEnd(e.target.value));
+  $('shiftStart').addEventListener('change', e => updateShiftStart(e.target.value));
+  $('shiftEnd').addEventListener('change', e => updateShiftEnd(e.target.value));
+
+  // Kullanıcı manuel tarih/saate dokunursa otomatik güncellemeyi durdur
+  $('manualDate').addEventListener('input', () => { manualEdited = true; });
+  $('manualTime').addEventListener('input', () => { manualEdited = true; });
+
   $('offDays').addEventListener('change', e => {
     if (!e.target.matches('[data-off]')) return;
     data.settings.off = [...document.querySelectorAll('[data-off]')].filter(c => c.checked).map(c => +c.dataset.off);
     save();
   });
   $('reportPhone').addEventListener('change', e => {
-    const v = e.target.value.trim();
-    if (v) { data.settings.phone = v; save(); }
+    data.settings.phone = e.target.value.trim();
+    save();
+    notify('تم حفظ رقم التقرير');
   });
   $('readyWrap').addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -772,7 +860,7 @@
     if (head) { selectedId = head.dataset.selectCard; render(); }
   });
 
-  setManualDefaults();
+  syncManualToNow(true);
   render();
   {
     const n = data.employees.filter(e => { const r = computeReport(e); return r && r.complete && !data.sent[e.id]; }).length;
