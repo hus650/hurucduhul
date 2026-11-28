@@ -176,59 +176,116 @@
       .settings{padding:18px}
     }
     @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  
+    /* ---- v5: tabs, board, dialog ---- */
+    .top{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:28px}
+    h1{font-size:30px;font-weight:300}
+    .tabs{display:flex;gap:4px;margin-inline:auto}
+    .tab{position:relative;background:transparent;border:0;border-radius:10px;padding:8px 20px;font-size:15px;font-weight:300;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+    .tab:hover{color:var(--text)}
+    .tab.on{background:var(--ink);color:var(--on-ink)}
+    .tab i{position:absolute;top:7px;left:9px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+    .clock strong{font-size:22px}
+    .clock strong::before{display:none}
+    .block{margin-top:0}
+    .tabpanel[hidden]{display:none}
+    .today-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+    .summary{display:flex;gap:34px}
+    .summary div{display:flex;align-items:baseline;gap:9px}
+    .summary b{font-size:46px;font-weight:200;line-height:1}
+    .summary span{color:var(--muted);font-size:13px}
+    .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+    .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s}
+    .tile.in{border-color:var(--faint)}
+    .tile-top{display:flex;align-items:center;gap:12px}
+    .tile-name{flex:1;min-width:0;font-size:18px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .icon-x{background:transparent;border:0;color:var(--faint);font-size:19px;line-height:1;cursor:pointer;padding:2px 4px}
+    .icon-x:hover{color:var(--red)}
+    .tile-status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);min-height:20px}
+    .sdot{width:7px;height:7px;border-radius:50%;border:1px solid var(--faint);flex:none}
+    .tile.in .sdot{background:var(--green);border-color:var(--green)}
+    .tile.out .sdot{background:var(--faint)}
+    .tile-late{font-size:12px;color:var(--muted);margin-top:-8px;min-height:16px}
+    .tile-btn{width:100%;padding:15px;font-size:17px;border-radius:10px}
+    .empty-board{grid-column:1/-1;text-align:center;padding:64px 0;color:var(--muted);font-size:20px;font-weight:200}
+    .board-tools{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+    .note{display:block;width:100%;text-align:right;background:var(--card);border:1px solid var(--ink);border-radius:12px;padding:14px 18px;margin-bottom:22px;cursor:pointer;font-size:14px;font-weight:300}
+    .rec{cursor:pointer}
+    .rec:hover{border-color:var(--ink)}
+    .day-label{display:flex;align-items:center;gap:6px}
+    .day-label em{margin-inline-start:auto;font-style:normal;color:var(--faint)}
+    .backup{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+
+    dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);padding:26px;width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto}
+    dialog::backdrop{background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+    .dlg-head{margin-bottom:18px}
+    .dlg-head h2{font-size:22px}
+    .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;margin-bottom:18px}
+    .seg input,.picks input{position:absolute;opacity:0;pointer-events:none}
+    .seg label{display:block}
+    .seg span{display:block;text-align:center;padding:10px;border-radius:8px;cursor:pointer;font-size:15px}
+    .seg input:checked+span{background:var(--ink);color:var(--on-ink)}
+    .seg input:focus-visible+span,.picks input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+    .dlg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+    .dlg-row .field-label,.picks-head .field-label{display:block;font-size:12px;color:var(--muted);margin:0 2px 6px;font-weight:400}
+    .qk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .chip{background:transparent;border:1px solid var(--line);border-radius:8px;padding:4px 11px;font-size:12px;font-weight:300;cursor:pointer;color:var(--text)}
+    .chip:hover{border-color:var(--ink)}
+    .picks-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+    .picks label{position:relative}
+    .picks span{display:block;border:1px solid var(--line);border-radius:10px;padding:8px 16px;cursor:pointer;font-size:15px}
+    .picks input:checked+span{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+    .dlg-foot{display:flex;align-items:center;gap:8px;margin-top:22px}
+    .dlg-foot .sp{flex:1}
+    .toast{display:flex;align-items:center;gap:16px}
+    .toast.show{pointer-events:auto}
+    .toast button{background:transparent;border:0;border-right:1px solid currentColor;padding:0 0 0 0;padding-inline-start:16px;color:inherit;font-weight:500;cursor:pointer;font-size:14px;opacity:.9}
+
+    @media(max-width:700px){
+      .top{gap:12px;padding-bottom:14px;margin-bottom:20px}
+      .clock{margin-inline-start:auto}
+      .tabs{position:fixed;bottom:0;left:0;right:0;margin:0;background:var(--card);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:20;gap:6px}
+      .tab{flex:1;padding:12px 6px}
+      .shell{padding-bottom:110px}
+      .toast{bottom:86px}
+      .summary{gap:24px}.summary b{font-size:38px}
+      .board{grid-template-columns:1fr 1fr;gap:10px}
+      .tile{padding:14px}
+      .tile-name{font-size:16px}
+      dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:16px 16px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+      .dlg-row{grid-template-columns:1fr}
+    }
   </style>
 </head>
 <body>
   <main class="shell">
     <header class="top">
       <h1>الحضور</h1>
+      <nav class="tabs" role="tablist">
+        <button class="tab on" role="tab" aria-selected="true" data-tab="today">اليوم</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="log">السجل</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="report">التقارير<i id="tabBadge" hidden></i></button>
+      </nav>
       <div class="clock"><strong id="liveClock">--:--:--</strong><span id="liveDate"></span></div>
     </header>
 
-    <section class="card">
-      <div class="section-head">
-        <h2>تسجيل</h2>
-        <span class="muted" id="employeeCount">0 موظف</span>
+    <section class="tabpanel" id="tab-today">
+      <div id="readyNote"></div>
+      <div class="today-head">
+        <div class="summary" id="todaySummary"></div>
+        <button class="btn btn-quiet" id="openManual">تسجيل بوقت سابق</button>
       </div>
-      <div class="employee-list" id="employeeList"></div>
-      <div class="add-row">
-        <input id="employeeName" type="text" maxlength="60" placeholder="موظف جديد" autocomplete="off" aria-label="اسم الموظف الجديد">
-        <button class="btn btn-gold" id="addEmployee">إضافة</button>
-      </div>
-
-      <div class="selected-box">
-        <div class="selected-name placeholder" id="selectedName">اختر موظفاً</div>
-        <div class="actions">
-          <button class="action in" id="checkIn" disabled>دخول</button>
-          <button class="action out" id="checkOut" disabled>خروج</button>
+      <div class="board" id="board"></div>
+      <div class="board-tools">
+        <div class="add-row">
+          <input id="employeeName" type="text" maxlength="60" placeholder="اسم موظف جديد" autocomplete="off" aria-label="اسم الموظف الجديد">
+          <button class="btn btn-gold" id="addEmployee">إضافة</button>
         </div>
-        <details class="manual">
-          <summary>تسجيل بوقت سابق</summary>
-          <div class="manual-grid">
-            <div><label class="field-label" for="manualDate">التاريخ</label><input id="manualDate" type="date"></div>
-            <div><label class="field-label" for="manualTime">الوقت</label><input id="manualTime" type="time"></div>
-          </div>
-          <div class="actions">
-            <button class="action in manual" id="manualIn" disabled>دخول</button>
-            <button class="action out manual" id="manualOut" disabled>خروج</button>
-          </div>
-        </details>
       </div>
     </section>
 
-    <section class="card">
-      <div class="section-head" style="margin-bottom:8px">
-        <h2>اليوم</h2>
-        <span class="muted" id="todayLabel"></span>
-      </div>
-      <div class="stats">
-        <div class="stat"><strong id="statEmployees">0</strong><span>موظفون</span></div>
-        <div class="stat"><strong id="statIn">0</strong><span>دخول</span></div>
-        <div class="stat"><strong id="statOut">0</strong><span>خروج</span></div>
-      </div>
-    </section>
-
-    <section class="block">
+    <section class="block tabpanel" id="tab-log" hidden>
       <div class="section-head">
         <h2>السجل</h2>
         <div class="tools">
@@ -240,7 +297,7 @@
       <div class="cards" id="historyCards"></div>
     </section>
 
-    <section class="block">
+    <section class="block tabpanel" id="tab-report" hidden>
       <div class="section-head"><h2>تقرير 30 يوماً</h2></div>
       <div id="readyWrap"></div>
       <div class="table-wrap">
@@ -261,16 +318,34 @@
             <div class="offdays" id="offDays"></div>
           </div>
         </div>
+        <div class="backup">
+          <button class="btn btn-quiet" id="backupExport">نسخة احتياطية</button>
+          <button class="btn btn-quiet" id="backupImport">استرجاع نسخة</button>
+          <input id="backupFile" type="file" accept="application/json,.json" hidden>
+        </div>
       </details>
     </section>
 
     <div class="footer">البيانات محفوظة على هذا الجهاز</div>
   </main>
+  <dialog id="recDialog">
+    <div class="dlg-head"><h2 id="recTitle">تسجيل يدوي</h2><div class="muted" id="recWho"></div></div>
+    <div class="seg"><label><input type="radio" name="recType" value="in" checked><span>دخول</span></label><label><input type="radio" name="recType" value="out"><span>خروج</span></label></div>
+    <div class="dlg-row">
+      <div><label class="field-label" for="recDate">التاريخ</label><input id="recDate" type="date">
+        <div class="qk"><button type="button" class="chip" data-day="0">اليوم</button><button type="button" class="chip" data-day="1">أمس</button></div></div>
+      <div><label class="field-label" for="recTime">الوقت</label><input id="recTime" type="time">
+        <div class="qk"><button type="button" class="chip" data-time="start" id="qStart"></button><button type="button" class="chip" data-time="end" id="qEnd"></button><button type="button" class="chip" data-time="now">الآن</button></div></div>
+    </div>
+    <div id="recEmps"><div class="picks-head"><span class="field-label" style="margin:0">الموظفون</span><button type="button" class="chip" id="recAll">الكل</button></div><div class="picks" id="recPicks"></div></div>
+    <div class="dlg-foot"><button class="btn btn-danger" id="recDelete" hidden>حذف</button><span class="sp"></span><button class="btn btn-quiet" id="recCancel">إلغاء</button><button class="btn btn-gold" id="recSave">حفظ</button></div>
+  </dialog>
   <div class="toast" id="toast" role="status"></div>
 
 <script>
 (() => {
   const STORAGE_KEY = 'attendance_manager_ar_v1';
+  const LOC = 'ar-u-nu-latn';
   const $ = id => document.getElementById(id);
   let data = loadData();
   let selectedId = null;
@@ -297,13 +372,142 @@
       '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
     }[ch]));
   }
-  function notify(message) {
+  function notify(message, undo) {
     const toast = $('toast');
-    toast.textContent = message;
+    toast.innerHTML = '';
+    const sp = document.createElement('span'); sp.textContent = message; toast.appendChild(sp);
+    if (undo) {
+      const b = document.createElement('button'); b.textContent = 'تراجع';
+      b.onclick = () => { toast.classList.remove('show'); undo(); };
+      toast.appendChild(b);
+    }
     toast.classList.add('show');
     clearTimeout(notify.timer);
-    notify.timer = setTimeout(() => toast.classList.remove('show'), 2600);
+    notify.timer = setTimeout(() => toast.classList.remove('show'), undo ? 7000 : 2600);
   }
+  const uid = () => crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random();
+  function withUndo(mutate, msgFn) {
+    const prev = JSON.parse(JSON.stringify(data.records)), prevSent = Object.assign({}, data.sent);
+    mutate();
+    data.records.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+    save();
+    notify(msgFn(), () => { data.records = prev; data.sent = prevSent; save(); notify('تم التراجع'); });
+  }
+  function statusOf(id) {
+    const today = dayKey(new Date());
+    const rs = data.records.filter(r => r.employeeId === id && dayKey(new Date(r.timestamp)) === today)
+      .map(r => ({ type: r.type, t: new Date(r.timestamp) })).sort((a, b) => a.t - b.t);
+    if (!rs.length) return { state: 'none' };
+    const last = rs[rs.length - 1], fi = rs.find(r => r.type === 'in');
+    return { state: last.type, last: last.t, firstIn: fi && fi.t };
+  }
+  const lastTap = {};
+  function quickRecord(id) {
+    if (Date.now() - (lastTap[id] || 0) < 1200) return;
+    lastTap[id] = Date.now();
+    addRecords([id], statusOf(id).state === 'in' ? 'out' : 'in', new Date(), false);
+  }
+  function addRecords(ids, type, when, manual) {
+    const names = [];
+    withUndo(() => ids.forEach(id => {
+      const e = data.employees.find(x => x.id === id);
+      if (!e) return;
+      names.push(e.name);
+      data.records.push({ id: uid(), employeeId: id, employeeName: e.name, type, timestamp: when.toISOString(), manual });
+    }), () => `${type === 'in' ? 'دخول' : 'خروج'} ${names.join('، ')} · ${fmtClock(when)}`);
+  }
+  function dayDur(rs) {
+    let ms = 0, open = null;
+    rs.forEach(r => { const t = new Date(r.timestamp);
+      if (r.type === 'in') { if (!open) open = t; } else if (open) { ms += t - open; open = null; } });
+    return ms >= 60000 ? fmtDur(ms) : '';
+  }
+
+  /* ---- dialog ---- */
+  let dlg = { mode: 'add', recId: null, touched: false };
+  const checkedType = () => document.querySelector('input[name=recType]:checked').value;
+  function autoPick() {
+    if (dlg.touched || dlg.mode === 'edit') return;
+    const type = checkedType();
+    document.querySelectorAll('#recPicks input').forEach(i => {
+      const st = statusOf(i.value).state;
+      i.checked = type === 'in' ? st === 'none' : st === 'in';
+    });
+  }
+  function openRec(o = {}) {
+    const edit = !!o.recId;
+    dlg = { mode: edit ? 'edit' : 'add', recId: o.recId || null, touched: !!o.ids };
+    const when = o.when || new Date();
+    $('recTitle').textContent = edit ? 'تعديل السجل' : 'تسجيل يدوي';
+    $('recWho').textContent = o.who || '';
+    document.querySelector(`input[name=recType][value=${o.type || 'in'}]`).checked = true;
+    $('recDate').value = ymd(when); $('recTime').value = t24(when);
+    $('qStart').textContent = 'بداية الدوام ' + data.settings.start;
+    $('qEnd').textContent = 'نهاية الدوام ' + data.settings.end;
+    $('recEmps').hidden = edit; $('recDelete').hidden = !edit;
+    $('recPicks').innerHTML = data.employees.map(e =>
+      `<label><input type="checkbox" value="${escapeHtml(e.id)}" ${o.ids && o.ids.includes(e.id) ? 'checked' : ''}><span>${escapeHtml(e.name)}</span></label>`).join('');
+    autoPick();
+    $('recDialog').showModal();
+  }
+  function openEdit(id) {
+    const r = data.records.find(x => x.id === id);
+    if (r) openRec({ recId: id, type: r.type, when: new Date(r.timestamp), who: r.employeeName });
+  }
+  function saveRec() {
+    const type = checkedType(), d = $('recDate').value, t = $('recTime').value;
+    if (!d || !t) return notify('أدخل التاريخ والوقت');
+    const when = new Date(`${d}T${t}`);
+    if (isNaN(when)) return notify('التاريخ أو الوقت غير صالح');
+    if (when.getTime() > Date.now() + 60000) return notify('لا يمكن اختيار وقت في المستقبل');
+    if (dlg.mode === 'edit') {
+      withUndo(() => { const r = data.records.find(x => x.id === dlg.recId);
+        if (r) { r.type = type; r.timestamp = when.toISOString(); r.manual = true; } }, () => 'تم حفظ التعديل');
+    } else {
+      const ids = [...document.querySelectorAll('#recPicks input:checked')].map(i => i.value);
+      if (!ids.length) return notify('اختر موظفاً واحداً على الأقل');
+      addRecords(ids, type, when, true);
+    }
+    $('recDialog').close();
+  }
+  function deleteRecord(id) {
+    withUndo(() => { data.records = data.records.filter(r => r.id !== id); }, () => 'تم حذف السجل');
+  }
+  function showTab(name) {
+    document.querySelectorAll('.tabpanel').forEach(p => p.hidden = p.id !== 'tab-' + name);
+    document.querySelectorAll('.tab').forEach(b => {
+      const on = b.dataset.tab === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
+    });
+    window.scrollTo(0, 0);
+  }
+  function renderBoard() {
+    const items = data.employees.map(e => ({ e, st: statusOf(e.id) }));
+    const c = k => items.filter(x => x.st.state === k).length;
+    $('todaySummary').innerHTML = `<div><b>${c('in')}</b><span>داخل</span></div><div><b>${c('out')}</b><span>خرج</span></div><div><b>${c('none')}</b><span>لم يسجّل</span></div>`;
+    const now = new Date(), [sh, sm] = hm(data.settings.start);
+    const S = new Date(now.getFullYear(), now.getMonth(), now.getDate(), sh, sm);
+    $('board').innerHTML = items.length ? items.map(({ e, st }) => {
+      const label = st.state === 'in' ? `داخل منذ ${fmtClock(st.last)}` : st.state === 'out' ? `خرج ${fmtClock(st.last)}` : 'لم يسجّل اليوم';
+      const late = st.firstIn && st.firstIn - S >= 60000 ? `تأخر ${fmtDur(st.firstIn - S)}` : '';
+      const id = escapeHtml(e.id);
+      return `<div class="tile ${st.state}">
+        <div class="tile-top"><span class="avatar">${escapeHtml(Array.from(e.name)[0] || '')}</span><div class="tile-name">${escapeHtml(e.name)}</div>
+          <button class="icon-x" data-del-emp="${id}" title="حذف الموظف" aria-label="حذف ${escapeHtml(e.name)}">×</button></div>
+        <div class="tile-status"><i class="sdot"></i>${label}</div>
+        <div class="tile-late">${late}</div>
+        <button class="action ${st.state === 'in' ? 'out' : 'in'} tile-btn" data-quick="${id}">${st.state === 'in' ? 'خروج' : 'دخول'}</button>
+      </div>`;
+    }).join('') : '<div class="empty-board">أضف أول موظف للبدء</div>';
+    const rc = data.employees.filter(e => { const r = computeReport(e); return r && r.complete; }).length;
+    $('readyNote').innerHTML = rc ? `<button class="note" data-tab-go="report">${rc} موظف أكمل 30 يوماً — التقرير جاهز للإرسال ‹</button>` : '';
+    $('tabBadge').hidden = !rc;
+  }
+  function render() {
+    renderBoard();
+    renderReport();
+    renderHistory($('searchHistory').value.trim().toLocaleLowerCase());
+  }
+
   function addEmployee() {
     const name = $('employeeName').value.trim().replace(/\s+/g, ' ');
     if (!name) return notify('يرجى كتابة اسم الموظف أولاً');
@@ -315,41 +519,6 @@
     $('employeeName').value = '';
     save();
     notify('تمت إضافة الموظف وحفظه بنجاح');
-  }
-  function record(type, manualDate) {
-    const employee = data.employees.find(e => e.id === selectedId);
-    if (!employee) return notify('يرجى اختيار موظف أولاً');
-    const now = manualDate || new Date();
-    data.records.unshift({
-      id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()),
-      employeeId: employee.id,
-      employeeName: employee.name,
-      type,
-      timestamp: now.toISOString(),
-      manual: !!manualDate
-    });
-    data.records.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-    save();
-    notify((manualDate ? 'تم التسجيل اليدوي: ' : '') + (type === 'in' ? 'تم تسجيل وقت الدخول بنجاح' : 'تم تسجيل وقت الخروج بنجاح'));
-  }
-  function setManualDefaults() {
-    const n = new Date(), pad = v => String(v).padStart(2, '0');
-    $('manualDate').value = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`;
-    $('manualTime').value = `${pad(n.getHours())}:${pad(n.getMinutes())}`;
-  }
-  function manualRecord(type) {
-    const d = $('manualDate').value, t = $('manualTime').value;
-    if (!d || !t) return notify('يرجى إدخال التاريخ والوقت');
-    const when = new Date(`${d}T${t}`);
-    if (isNaN(when)) return notify('التاريخ أو الوقت غير صالح');
-    if (when.getTime() > Date.now() + 60000) return notify('لا يمكن تسجيل وقت في المستقبل');
-    record(type, when);
-  }
-  function deleteRecord(id) {
-    if (!confirm('هل تريد حذف هذا السجل؟')) return;
-    data.records = data.records.filter(r => r.id !== id);
-    save();
-    notify('تم حذف السجل');
   }
   function clearHistory() {
     if (!data.records.length) return notify('لا توجد سجلات لحذفها');
@@ -377,7 +546,7 @@
     return h && m ? `${h} س ${m} د` : h ? `${h} س` : `${m} د`;
   }
   function fmtClock(d) {
-    return new Intl.DateTimeFormat('ar', {hour:'2-digit',minute:'2-digit',hour12:true}).format(d);
+    return new Intl.DateTimeFormat(LOC, {hour:'2-digit',minute:'2-digit',hour12:true}).format(d);
   }
   function computeReport(emp) {
     const recs = data.records
@@ -550,10 +719,9 @@
       const body = recs.length ? [...byDay.values()].reverse().map(rs => {
         const d = new Date(rs[0].timestamp);
         return `<div class="day-row">
-          <div class="day-label">${DAY_NAMES[d.getDay()]} <span>${formatDate(rs[0].timestamp)}</span></div>
+          <div class="day-label">${DAY_NAMES[d.getDay()]} <span>${formatDate(rs[0].timestamp)}</span><em>${dayDur(rs)}</em></div>
           <div class="chips">${rs.map(r => `
-            <span class="rec ${r.type}"><b>${r.type === 'in' ? 'دخول' : 'خروج'}</b> ${fmtClock(new Date(r.timestamp))}${r.manual ? ' <span title="تسجيل يدوي">✎</span>' : ''}
-              <button class="x" title="حذف" data-delete-record="${escapeHtml(r.id)}">×</button></span>`).join('')}
+            <button class="rec ${r.type}" data-edit-record="${escapeHtml(r.id)}" title="تعديل"><b>${r.type === 'in' ? 'دخول' : 'خروج'}</b> ${fmtClock(new Date(r.timestamp))}${r.manual ? ' ✎' : ''}</button></span>`).join('')}
           </div></div>`;
       }).join('') : '<div class="emp-empty">لا توجد سجلات حتى الآن</div>';
       return `<div class="emp-card ${g.id === selectedId ? 'sel' : ''}">
@@ -622,42 +790,15 @@
       </table></div>`;
   }
   function formatDate(iso) {
-    return new Intl.DateTimeFormat('ar', {year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso));
+    return new Intl.DateTimeFormat(LOC, {year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso));
   }
   function formatTime(iso) {
-    return new Intl.DateTimeFormat('ar', {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(new Date(iso));
-  }
-  function render() {
-    $('employeeCount').textContent = `${data.employees.length} موظف`;
-    $('statEmployees').textContent = data.employees.length;
-    const today = new Date().toLocaleDateString('en-CA');
-    const todays = data.records.filter(r => new Date(r.timestamp).toLocaleDateString('en-CA') === today);
-    $('statIn').textContent = todays.filter(r => r.type === 'in').length;
-    $('statOut').textContent = todays.filter(r => r.type === 'out').length;
-    $('todayLabel').textContent = new Intl.DateTimeFormat('ar', {day:'numeric',month:'long'}).format(new Date());
-
-    $('employeeList').innerHTML = data.employees.length ? data.employees.map(e => `
-      <div class="employee-chip ${e.id === selectedId ? 'selected' : ''}" data-select="${escapeHtml(e.id)}" title="اضغط لاختيار الموظف">
-        <span class="dot"></span><span>${escapeHtml(e.name)}</span>
-        <span role="button" tabindex="0" data-delete-employee="${escapeHtml(e.id)}" title="حذف الموظف" class="chip-x">×</span>
-      </div>`).join('') : '<div class="empty">لم تتم إضافة أي موظف بعد. أضف أول موظف من الأعلى.</div>';
-
-    const selected = data.employees.find(e => e.id === selectedId);
-    $('selectedName').textContent = selected ? selected.name : 'اختر موظفاً';
-    $('selectedName').classList.toggle('placeholder', !selected);
-    $('checkIn').disabled = !selected;
-    $('checkOut').disabled = !selected;
-    $('manualIn').disabled = !selected;
-    $('manualOut').disabled = !selected;
-
-    renderReport();
-    const query = $('searchHistory').value.trim().toLocaleLowerCase();
-    renderHistory(query);
+    return new Intl.DateTimeFormat(LOC, {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(new Date(iso));
   }
   function updateClock() {
     const now = new Date();
-    $('liveClock').textContent = new Intl.DateTimeFormat('ar', {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
-    $('liveDate').textContent = new Intl.DateTimeFormat('ar', {weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(now);
+    $('liveClock').textContent = new Intl.DateTimeFormat(LOC, {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
+    $('liveDate').textContent = new Intl.DateTimeFormat(LOC, {weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(now);
   }
   function exportCsv() {
     if (!data.records.length) return notify('لا توجد سجلات لتصديرها');
@@ -675,8 +816,6 @@
 
   $('addEmployee').addEventListener('click', addEmployee);
   $('employeeName').addEventListener('keydown', e => { if (e.key === 'Enter') addEmployee(); });
-  $('checkIn').addEventListener('click', () => record('in'));
-  $('checkOut').addEventListener('click', () => record('out'));
   $('shiftStart').addEventListener('change', e => { if (e.target.value) { data.settings.start = e.target.value; save(); } });
   $('shiftEnd').addEventListener('change', e => { if (e.target.value) { data.settings.end = e.target.value; save(); } });
   $('offDays').addEventListener('change', e => {
@@ -701,35 +840,60 @@
     const row = e.target.closest('[data-select-emp]');
     if (row) { selectedId = row.dataset.selectEmp; render(); }
   });
-  $('manualIn').addEventListener('click', () => manualRecord('in'));
-  $('manualOut').addEventListener('click', () => manualRecord('out'));
   $('searchHistory').addEventListener('input', render);
   $('exportCsv').addEventListener('click', exportCsv);
   $('clearHistory').addEventListener('click', clearHistory);
-  $('employeeList').addEventListener('click', e => {
-    const deleteTarget = e.target.closest('[data-delete-employee]');
-    if (deleteTarget) { e.stopPropagation(); deleteEmployee(deleteTarget.dataset.deleteEmployee); return; }
-    const chip = e.target.closest('[data-select]');
-    if (chip) { selectedId = chip.dataset.select; render(); }
-  });
-  $('employeeList').addEventListener('keydown', e => {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-delete-employee]')) {
-      e.preventDefault(); deleteEmployee(e.target.dataset.deleteEmployee);
-    }
-  });
   $('historyCards').addEventListener('click', e => {
-    const btn = e.target.closest('[data-delete-record]');
-    if (btn) { deleteRecord(btn.dataset.deleteRecord); return; }
+    const chip = e.target.closest('[data-edit-record]');
+    if (chip) { openEdit(chip.dataset.editRecord); return; }
     const head = e.target.closest('[data-select-card]');
     if (head) { selectedId = head.dataset.selectCard; render(); }
   });
 
-  setManualDefaults();
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  $('readyNote').addEventListener('click', e => { if (e.target.closest('[data-tab-go]')) showTab('report'); });
+  $('board').addEventListener('click', e => {
+    const q = e.target.closest('[data-quick]');
+    if (q) return quickRecord(q.dataset.quick);
+    const d = e.target.closest('[data-del-emp]');
+    if (d) deleteEmployee(d.dataset.delEmp);
+  });
+  $('openManual').addEventListener('click', () => openRec({}));
+  document.querySelectorAll('input[name=recType]').forEach(i => i.addEventListener('change', autoPick));
+  $('recPicks').addEventListener('change', () => { dlg.touched = true; });
+  $('recAll').addEventListener('click', () => {
+    const boxes = [...document.querySelectorAll('#recPicks input')];
+    const all = boxes.every(b => b.checked);
+    boxes.forEach(b => b.checked = !all); dlg.touched = true;
+  });
+  document.querySelectorAll('[data-day]').forEach(b => b.addEventListener('click', () => {
+    const d = new Date(); d.setDate(d.getDate() - Number(b.dataset.day)); $('recDate').value = ymd(d);
+  }));
+  document.querySelectorAll('[data-time]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.time;
+    $('recTime').value = k === 'start' ? data.settings.start : k === 'end' ? data.settings.end : t24(new Date());
+  }));
+  $('recSave').addEventListener('click', saveRec);
+  $('recCancel').addEventListener('click', () => $('recDialog').close());
+  $('recDelete').addEventListener('click', () => { deleteRecord(dlg.recId); $('recDialog').close(); });
+  $('recDialog').addEventListener('click', e => { if (e.target === $('recDialog')) $('recDialog').close(); });
+  $('backupExport').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+    const a = document.createElement('a'); a.href = url; a.download = `نسخة-الحضور-${ymd(new Date())}.json`; a.click();
+    URL.revokeObjectURL(url); notify('تم تنزيل النسخة الاحتياطية');
+  });
+  $('backupImport').addEventListener('click', () => $('backupFile').click());
+  $('backupFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(txt => {
+      const j = JSON.parse(txt);
+      if (!Array.isArray(j.employees) || !Array.isArray(j.records)) throw 0;
+      if (!confirm('سيتم استبدال جميع البيانات الحالية بالنسخة المختارة. متابعة؟')) return;
+      data = { employees: j.employees, records: j.records, sent: j.sent || {}, settings: Object.assign({ start: '08:00', end: '16:00', off: [], phone: '+963947032575' }, j.settings || {}) };
+      save(); notify('تم استرجاع النسخة');
+    }).catch(() => notify('الملف غير صالح')).finally(() => { e.target.value = ''; });
+  });
   render();
-  {
-    const n = data.employees.filter(e => { const r = computeReport(e); return r && r.complete && !data.sent[e.id]; }).length;
-    if (n) setTimeout(() => notify(`${n} موظف أكمل 30 يوماً - التقرير جاهز للإرسال`), 600);
-  }
   updateClock();
   setInterval(updateClock, 1000);
 })();
