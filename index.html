@@ -24,18 +24,10 @@
       font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","SF Pro Text","IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
       -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
     button,input{font:inherit;color:inherit}
-    .shell{width:min(1000px,calc(100% - 48px));margin:0 auto;padding:48px 0 80px}
+    .shell{width:min(1000px,calc(100% - 48px));margin:0 auto;padding:56px 0 80px}
 
-    .top{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px;padding-bottom:28px;margin-bottom:32px;border-bottom:1px solid var(--line)}
-    h1{margin:0;font-size:clamp(44px,8vw,80px);font-weight:200;line-height:1}
-    .top-right{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
-
-    .shift-banner{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
-    .shift-banner-title{font-size:13px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:6px}
-    .shift-banner-inputs{display:flex;align-items:center;gap:8px}
-    .shift-banner-inputs label{font-size:12px;color:var(--muted)}
-    .shift-banner-inputs input[type=time]{padding:6px 10px;font-size:14px;border-radius:8px;width:auto;min-width:105px;background:var(--soft)}
-
+    .top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:30px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+    h1{margin:0;font-size:clamp(48px,9vw,88px);font-weight:200;line-height:1}
     .clock{text-align:left}
     .clock strong{display:block;font-size:clamp(26px,4.5vw,40px);font-weight:200;line-height:1.15}
     .clock strong::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-inline-end:12px;vertical-align:middle;animation:live 2.4s ease-in-out infinite}
@@ -87,24 +79,17 @@
     .action.out{background:transparent;color:var(--text)}
     .action.out:hover{background:var(--soft)}
     .action:active{transform:translateY(1px)}
+    .action:disabled{opacity:.25;cursor:not-allowed;transform:none}
     .action.manual{padding:14px 12px;font-size:16px;border-radius:10px}
-
-    .manual-box{margin-top:26px;padding:22px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
-    .manual-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-    .manual-title{font-size:15px;font-weight:400;display:flex;align-items:center;gap:8px}
-    .manual-badge{font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
-    .manual-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-    .manual-grid .field-label,.settings .field-label{display:block;font-size:12px;color:var(--muted);margin:0 2px 6px;font-weight:400}
-    .manual-grid input{background:var(--card)}
-    .bulk-row{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .btn-bulk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:13px;font-weight:400;cursor:pointer;transition:border-color .2s,background .2s}
-    .btn-bulk:hover{border-color:var(--ink)}
 
     details>summary{list-style:none;cursor:pointer;color:var(--muted);font-weight:300;font-size:14px;display:inline-flex;align-items:center;gap:8px;user-select:none;transition:color .2s}
     details>summary:hover{color:var(--text)}
     details>summary::-webkit-details-marker{display:none}
     details>summary::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
     details[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+    details.manual{margin-top:22px}
+    .manual-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 12px}
+    .manual-grid .field-label,.settings .field-label{display:block;font-size:12px;color:var(--muted);margin:0 2px 6px;font-weight:400}
 
     .stats{display:grid;grid-template-columns:repeat(3,1fr)}
     .stat{text-align:center;padding:6px 8px}
@@ -180,11 +165,8 @@
     .toast.show{opacity:1;transform:translate(-50%,0)}
 
     @media(max-width:700px){
-      .shell{width:calc(100% - 32px);padding:28px 0 56px}
-      .top{margin-bottom:24px;padding-bottom:20px}
-      .top-right{width:100%;justify-content:space-between}
-      .shift-banner{width:100%}
-      .shift-banner-inputs{justify-content:space-between}
+      .shell{width:calc(100% - 32px);padding:32px 0 56px}
+      .top{margin-bottom:26px;padding-bottom:22px}
       .card{padding:22px}
       .actions{gap:10px}
       .action{font-size:18px;padding:18px 10px}
@@ -192,7 +174,6 @@
       .tools{width:100%}.tools input{flex:1;width:auto;min-width:0}
       .block{margin-top:46px}
       .settings{padding:18px}
-      .bulk-row{grid-template-columns:1fr}
     }
     @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
   </style>
@@ -201,18 +182,7 @@
   <main class="shell">
     <header class="top">
       <h1>الحضور</h1>
-      <div class="top-right">
-        <div class="shift-banner">
-          <div class="shift-banner-title">🕗 أوقات الدوام</div>
-          <div class="shift-banner-inputs">
-            <label for="topShiftStart">من</label>
-            <input id="topShiftStart" type="time">
-            <label for="topShiftEnd">إلى</label>
-            <input id="topShiftEnd" type="time">
-          </div>
-        </div>
-        <div class="clock"><strong id="liveClock">--:--:--</strong><span id="liveDate"></span></div>
-      </div>
+      <div class="clock"><strong id="liveClock">--:--:--</strong><span id="liveDate"></span></div>
     </header>
 
     <section class="card">
@@ -229,28 +199,20 @@
       <div class="selected-box">
         <div class="selected-name placeholder" id="selectedName">اختر موظفاً</div>
         <div class="actions">
-          <button class="action in" id="checkIn">دخول الآن</button>
-          <button class="action out" id="checkOut">خروج الآن</button>
+          <button class="action in" id="checkIn" disabled>دخول</button>
+          <button class="action out" id="checkOut" disabled>خروج</button>
         </div>
-
-        <div class="manual-box">
-          <div class="manual-head">
-            <span class="manual-title">✎ تسجيل يدوي (اختيار الوقت)</span>
-            <span class="manual-badge">يتتبع الوقت الحالي تلقائياً أو اختر يدوياً</span>
-          </div>
+        <details class="manual">
+          <summary>تسجيل بوقت سابق</summary>
           <div class="manual-grid">
             <div><label class="field-label" for="manualDate">التاريخ</label><input id="manualDate" type="date"></div>
             <div><label class="field-label" for="manualTime">الوقت</label><input id="manualTime" type="time"></div>
           </div>
           <div class="actions">
-            <button class="action in manual" id="manualIn">دخول بالوقت المحدد</button>
-            <button class="action out manual" id="manualOut">خروج بالوقت المحدد</button>
+            <button class="action in manual" id="manualIn" disabled>دخول</button>
+            <button class="action out manual" id="manualOut" disabled>خروج</button>
           </div>
-          <div class="bulk-row">
-            <button class="btn-bulk" id="bulkIn">⚡ تسجيل دخول للجميع بهذا الوقت</button>
-            <button class="btn-bulk" id="bulkOut">⚡ تسجيل خروج للجميع بهذا الوقت</button>
-          </div>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -288,12 +250,12 @@
         </table>
       </div>
       <div id="detailWrap"></div>
-      <details class="settings-box" open>
-        <summary>إعدادات الدوام والتقارير</summary>
+      <details class="settings-box">
+        <summary>إعدادات الدوام</summary>
         <div class="settings">
           <div><label class="field-label" for="shiftStart">من</label><input id="shiftStart" type="time"></div>
           <div><label class="field-label" for="shiftEnd">إلى</label><input id="shiftEnd" type="time"></div>
-          <div><label class="field-label" for="reportPhone">رقم التقرير (واتساب / SMS)</label><input id="reportPhone" type="tel" dir="ltr" placeholder="أدخل رقم الهاتف مع الرمز الدولي" style="width:220px;text-align:left"></div>
+          <div><label class="field-label" for="reportPhone">رقم التقرير</label><input id="reportPhone" type="tel" dir="ltr" style="width:190px;text-align:left"></div>
           <div>
             <span class="field-label">أيام العطلة</span>
             <div class="offdays" id="offDays"></div>
@@ -308,33 +270,22 @@
 
 <script>
 (() => {
-  const STORAGE_KEY = 'attendance_manager_ar_v2';
+  const STORAGE_KEY = 'attendance_manager_ar_v1';
   const $ = id => document.getElementById(id);
   let data = loadData();
   let selectedId = null;
-  let manualEdited = false;
-
-  function defaultState() {
-    return {
-      employees: [],
-      records: [],
-      sent: {},
-      settings: { start: '08:00', end: '16:00', off: [], phone: '' }
-    };
-  }
 
   function loadData() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      const def = defaultState();
       return {
         employees: Array.isArray(saved.employees) ? saved.employees : [],
         records: Array.isArray(saved.records) ? saved.records : [],
         sent: (saved.sent && typeof saved.sent === 'object') ? saved.sent : {},
-        settings: Object.assign(def.settings, saved.settings || {})
+        settings: Object.assign({ start: '08:00', end: '16:00', off: [], phone: '+963947032575' }, saved.settings || {})
       };
     } catch {
-      return defaultState();
+      return { employees: [], records: [], sent: {}, settings: { start: '08:00', end: '16:00', off: [], phone: '+963947032575' } };
     }
   }
   function save() {
@@ -343,7 +294,7 @@
   }
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, ch => ({
-      '&':'&', '<':'<', '>':'>', '"':'"', "'":'''
+      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
     }[ch]));
   }
   function notify(message) {
@@ -353,37 +304,6 @@
     clearTimeout(notify.timer);
     notify.timer = setTimeout(() => toast.classList.remove('show'), 2600);
   }
-
-  const pad2 = v => String(v).padStart(2, '0');
-  function localDateStr(d = new Date()) {
-    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-  }
-  function localTimeStr(d = new Date()) {
-    return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-  }
-  function syncManualToNow(force = false) {
-    if (manualEdited && !force) return;
-    const now = new Date();
-    const dStr = localDateStr(now);
-    const tStr = localTimeStr(now);
-    if ($('manualDate').value !== dStr) $('manualDate').value = dStr;
-    if ($('manualTime').value !== tStr) $('manualTime').value = tStr;
-  }
-
-  function ensureSelectedEmployee() {
-    if (!data.employees.length) {
-      notify('أضف موظفاً أولاً');
-      $('employeeName').focus();
-      return null;
-    }
-    let employee = data.employees.find(e => e.id === selectedId);
-    if (!employee) {
-      employee = data.employees[0];
-      selectedId = employee.id;
-    }
-    return employee;
-  }
-
   function addEmployee() {
     const name = $('employeeName').value.trim().replace(/\s+/g, ' ');
     if (!name) return notify('يرجى كتابة اسم الموظف أولاً');
@@ -397,8 +317,8 @@
     notify('تمت إضافة الموظف وحفظه بنجاح');
   }
   function record(type, manualDate) {
-    const employee = ensureSelectedEmployee();
-    if (!employee) return;
+    const employee = data.employees.find(e => e.id === selectedId);
+    if (!employee) return notify('يرجى اختيار موظف أولاً');
     const now = manualDate || new Date();
     data.records.unshift({
       id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()),
@@ -409,54 +329,21 @@
       manual: !!manualDate
     });
     data.records.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-    if (manualDate) {
-      manualEdited = false;
-      syncManualToNow(true);
-    }
     save();
     notify((manualDate ? 'تم التسجيل اليدوي: ' : '') + (type === 'in' ? 'تم تسجيل وقت الدخول بنجاح' : 'تم تسجيل وقت الخروج بنجاح'));
   }
-  function parseManualDateTime() {
-    const d = $('manualDate').value, t = $('manualTime').value;
-    if (!d || !t) { notify('يرجى إدخال التاريخ والوقت'); return null; }
-    const [yy, mm, dd] = d.split('-').map(Number);
-    const [hh, min] = t.split(':').map(Number);
-    const when = new Date(yy, mm - 1, dd, hh, min, 0);
-    if (isNaN(when.getTime())) { notify('التاريخ أو الوقت غير صالح'); return null; }
-    if (when.getTime() > Date.now() + 60000) { notify('لا يمكن تسجيل وقت في المستقبل'); return null; }
-    return when;
+  function setManualDefaults() {
+    const n = new Date(), pad = v => String(v).padStart(2, '0');
+    $('manualDate').value = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`;
+    $('manualTime').value = `${pad(n.getHours())}:${pad(n.getMinutes())}`;
   }
   function manualRecord(type) {
-    if (!ensureSelectedEmployee()) return;
-    const when = parseManualDateTime();
-    if (!when) return;
+    const d = $('manualDate').value, t = $('manualTime').value;
+    if (!d || !t) return notify('يرجى إدخال التاريخ والوقت');
+    const when = new Date(`${d}T${t}`);
+    if (isNaN(when)) return notify('التاريخ أو الوقت غير صالح');
+    if (when.getTime() > Date.now() + 60000) return notify('لا يمكن تسجيل وقت في المستقبل');
     record(type, when);
-  }
-  function bulkManualRecord(type) {
-    if (!data.employees.length) {
-      notify('أضف موظفاً أولاً');
-      $('employeeName').focus();
-      return;
-    }
-    const when = parseManualDateTime();
-    if (!when) return;
-    const label = type === 'in' ? 'دخول' : 'خروج';
-    if (!confirm(`هل تريد تسجيل (${label}) لجميع الموظفين (${data.employees.length}) بتاريخ ${$('manualDate').value} الساعة ${$('manualTime').value}؟`)) return;
-    data.employees.forEach(emp => {
-      data.records.unshift({
-        id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()),
-        employeeId: emp.id,
-        employeeName: emp.name,
-        type,
-        timestamp: when.toISOString(),
-        manual: true
-      });
-    });
-    data.records.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-    manualEdited = false;
-    syncManualToNow(true);
-    save();
-    notify(`تم تسجيل ${label} يدوي لجميع الموظفين (${data.employees.length})`);
   }
   function deleteRecord(id) {
     if (!confirm('هل تريد حذف هذا السجل؟')) return;
@@ -542,6 +429,7 @@
     }
     return { first, days, complete: days.length === PERIOD_DAYS && now >= lastE, expectedTotal, workedTotal, missingTotal: Math.max(0, expectedTotal - workedTotal), absentDays };
   }
+  const pad2 = v => String(v).padStart(2, '0');
   const t24 = d => `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
   const ymd = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
   function buildReportText(emp, rep) {
@@ -619,7 +507,7 @@
     const rep = emp && computeReport(emp);
     if (!rep) return;
     const text = buildReportText(emp, rep);
-    const phone = (data.settings.phone || '').replace(/[^\d+]/g, '');
+    const phone = data.settings.phone.replace(/[^\d+]/g, '');
     if (kind === 'copy') {
       (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
         .then(() => notify('تم نسخ التقرير'), () => notify('تعذّر النسخ'));
@@ -630,11 +518,6 @@
       const a = document.createElement('a');
       a.href = url; a.download = `تقرير-${emp.name}.txt`; a.click();
       URL.revokeObjectURL(url);
-      return;
-    }
-    if (!phone) {
-      notify('يرجى إدخال رقم الهاتف في إعدادات الدوام أولاً');
-      $('reportPhone').focus();
       return;
     }
     const url = kind === 'wa'
@@ -684,13 +567,10 @@
     }).join('') : '<div class="empty">لا توجد سجلات مطابقة</div>';
   }
   function renderReport() {
-    $('reportPhone').value = data.settings.phone || '';
+    $('reportPhone').value = data.settings.phone;
     renderReady();
-    $('topShiftStart').value = data.settings.start;
-    $('topShiftEnd').value = data.settings.end;
     $('shiftStart').value = data.settings.start;
     $('shiftEnd').value = data.settings.end;
-
     $('offDays').innerHTML = DAY_NAMES.map((n, i) =>
       `<label><input type="checkbox" data-off="${i}" ${data.settings.off.includes(i) ? 'checked' : ''}>${n}</label>`).join('');
 
@@ -750,8 +630,8 @@
   function render() {
     $('employeeCount').textContent = `${data.employees.length} موظف`;
     $('statEmployees').textContent = data.employees.length;
-    const todayLocal = localDateStr(new Date());
-    const todays = data.records.filter(r => localDateStr(new Date(r.timestamp)) === todayLocal);
+    const today = new Date().toLocaleDateString('en-CA');
+    const todays = data.records.filter(r => new Date(r.timestamp).toLocaleDateString('en-CA') === today);
     $('statIn').textContent = todays.filter(r => r.type === 'in').length;
     $('statOut').textContent = todays.filter(r => r.type === 'out').length;
     $('todayLabel').textContent = new Intl.DateTimeFormat('ar', {day:'numeric',month:'long'}).format(new Date());
@@ -765,6 +645,10 @@
     const selected = data.employees.find(e => e.id === selectedId);
     $('selectedName').textContent = selected ? selected.name : 'اختر موظفاً';
     $('selectedName').classList.toggle('placeholder', !selected);
+    $('checkIn').disabled = !selected;
+    $('checkOut').disabled = !selected;
+    $('manualIn').disabled = !selected;
+    $('manualOut').disabled = !selected;
 
     renderReport();
     const query = $('searchHistory').value.trim().toLocaleLowerCase();
@@ -774,7 +658,6 @@
     const now = new Date();
     $('liveClock').textContent = new Intl.DateTimeFormat('ar', {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
     $('liveDate').textContent = new Intl.DateTimeFormat('ar', {weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(now);
-    syncManualToNow(false);
   }
   function exportCsv() {
     if (!data.records.length) return notify('لا توجد سجلات لتصديرها');
@@ -790,41 +673,20 @@
     notify('تم تجهيز ملف السجل');
   }
 
-  function updateShiftStart(val) {
-    if (!val) return;
-    data.settings.start = val;
-    save();
-    notify('تم تحديث بداية الدوام');
-  }
-  function updateShiftEnd(val) {
-    if (!val) return;
-    data.settings.end = val;
-    save();
-    notify('تم تحديث نهاية الدوام');
-  }
-
   $('addEmployee').addEventListener('click', addEmployee);
   $('employeeName').addEventListener('keydown', e => { if (e.key === 'Enter') addEmployee(); });
   $('checkIn').addEventListener('click', () => record('in'));
   $('checkOut').addEventListener('click', () => record('out'));
-
-  $('topShiftStart').addEventListener('change', e => updateShiftStart(e.target.value));
-  $('topShiftEnd').addEventListener('change', e => updateShiftEnd(e.target.value));
-  $('shiftStart').addEventListener('change', e => updateShiftStart(e.target.value));
-  $('shiftEnd').addEventListener('change', e => updateShiftEnd(e.target.value));
-
-  $('manualDate').addEventListener('input', () => { manualEdited = true; });
-  $('manualTime').addEventListener('input', () => { manualEdited = true; });
-
+  $('shiftStart').addEventListener('change', e => { if (e.target.value) { data.settings.start = e.target.value; save(); } });
+  $('shiftEnd').addEventListener('change', e => { if (e.target.value) { data.settings.end = e.target.value; save(); } });
   $('offDays').addEventListener('change', e => {
     if (!e.target.matches('[data-off]')) return;
     data.settings.off = [...document.querySelectorAll('[data-off]')].filter(c => c.checked).map(c => +c.dataset.off);
     save();
   });
   $('reportPhone').addEventListener('change', e => {
-    data.settings.phone = e.target.value.trim();
-    save();
-    notify('تم حفظ رقم التقرير');
+    const v = e.target.value.trim();
+    if (v) { data.settings.phone = v; save(); }
   });
   $('readyWrap').addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -841,8 +703,6 @@
   });
   $('manualIn').addEventListener('click', () => manualRecord('in'));
   $('manualOut').addEventListener('click', () => manualRecord('out'));
-  $('bulkIn').addEventListener('click', () => bulkManualRecord('in'));
-  $('bulkOut').addEventListener('click', () => bulkManualRecord('out'));
   $('searchHistory').addEventListener('input', render);
   $('exportCsv').addEventListener('click', exportCsv);
   $('clearHistory').addEventListener('click', clearHistory);
@@ -864,7 +724,7 @@
     if (head) { selectedId = head.dataset.selectCard; render(); }
   });
 
-  syncManualToNow(true);
+  setManualDefaults();
   render();
   {
     const n = data.employees.filter(e => { const r = computeReport(e); return r && r.complete && !data.sent[e.id]; }).length;
